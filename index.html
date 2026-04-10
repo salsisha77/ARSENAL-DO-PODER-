@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#c9a84c"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="48 Leis"/>
+<link rel="manifest" href="manifest.json"/>
+<title>48 Leis do Poder</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #7a6030;
+  --bg: #0a0a0a;
+  --bg2: #111108;
+  --bg3: #1a1a14;
+  --surface: #161610;
+  --surface2: #1e1e16;
+  --text: #e8e0cc;
+  --text-dim: #8a7f68;
+  --red: #8b2020;
+  --red-light: #c0392b;
+  --border: rgba(201,168,76,0.15);
+  --border-strong: rgba(201,168,76,0.35);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'EB Garamond', Georgia, serif;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.015) 60px, rgba(201,168,76,0.015) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.015) 60px, rgba(201,168,76,0.015) 61px);
+}
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,8,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: env(safe-area-inset-top, 0) 0 0;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.nav-tabs {
+  display: flex; gap: 4px;
+}
+.nav-tab {
+  background: none; border: none;
+  color: var(--text-dim);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-tab.active {
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+
+/* PAGES */
+.page { display: none; padding: 80px 0 100px; min-height: 100vh; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 48px 24px 32px;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dim));
+}
+.hero-number {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.progress-bar {
+  width: 120px; height: 2px;
+  background: rgba(201,168,76,0.15);
+  margin: 0 auto 8px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--gold-dim), var(--gold));
+  border-radius: 1px;
+  transition: width 0.5s ease;
+}
+.progress-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+/* SEARCH */
+.search-wrap { padding: 0 16px 16px; }
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input::placeholder { color: var(--text-dim); }
+.search-input:focus { border-color: var(--border-strong); }
+
+/* LAW CARDS */
+.laws-list { padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.law-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.law-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--gold-dim);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.law-card:active { transform: scale(0.98); }
+.law-card.mastered { border-color: rgba(201,168,76,0.3); }
+.law-card.mastered::before { opacity: 1; }
+.law-card.violated { border-color: rgba(139,32,32,0.4); }
+.law-card.violated::before { background: var(--red-light); opacity: 1; }
+
+.card-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 8px;
+}
+.card-num {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+}
+.card-badges { display: flex; gap: 4px; }
+.badge {
+  font-size: 10px; padding: 2px 7px;
+  border-radius: 20px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.08em;
+}
+.badge-master { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-violated { background: rgba(139,32,32,0.15); color: #e07070; border: 1px solid rgba(139,32,32,0.4); }
+.badge-studying { background: rgba(201,168,76,0.06); color: var(--text-dim); border: 1px solid var(--border); }
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.card-tagline {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow-y: auto;
+  padding: env(safe-area-inset-top, 20px) 0 env(safe-area-inset-bottom, 20px);
+  animation: overlayIn 0.25s ease;
+}
+.modal-overlay.open { display: block; }
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  margin: 20px 12px;
+  overflow: hidden;
+  animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+.modal-header {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  background: linear-gradient(135deg, var(--surface2), var(--bg2));
+}
+.modal-law-num {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.modal-tagline {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--text-dim); width: 32px; height: 32px; border-radius: 50%;
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:active { background: rgba(255,255,255,0.1); }
+
+.modal-body { padding: 20px; }
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.modal-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #b8ae98;
+  margin-bottom: 20px;
+}
+
+.keys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+.key-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.key-card-label {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+.key-card-text {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.example-block {
+  background: var(--surface);
+  border-left: 2px solid var(--gold-dim);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.example-name {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.example-text { font-size: 13px; color: var(--text-dim); line-height: 1.55; font-style: italic; }
+
+.question-block {
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.question-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.5;
+}
+
+/* STATUS BUTTONS */
+.status-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.status-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.status-btn.active-master { background: rgba(201,168,76,0.12); color: var(--gold); border-color: var(--gold-dim); }
+.status-btn.active-violated { background: rgba(139,32,32,0.15); color: #e07070; border-color: rgba(139,32,32,0.4); }
+.status-btn.active-studying { background: rgba(201,168,76,0.06); color: var(--text-dim); border-color: var(--border-strong); }
+
+/* NOTES */
+.notes-area {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  min-height: 100px;
+  transition: border-color 0.2s;
+}
+.notes-area:focus { border-color: var(--border-strong); }
+.save-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--gold-dim), #9a7a38);
+  color: #0a0a0a;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.save-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+/* DIÁRIO PAGE */
+.diary-form { padding: 0 12px; }
+.field-group { margin-bottom: 16px; }
+.field-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+  display: block;
+}
+.field-input, .field-textarea, .field-select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-textarea { resize: none; min-height: 90px; line-height: 1.6; }
+.field-select { cursor: pointer; }
+.field-select option { background: var(--bg); }
+.field-input:focus, .field-textarea:focus, .field-select:focus { border-color: var(--border-strong); }
+
+.diary-entries { padding: 0 12px; margin-top: 24px; }
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.entry-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.entry-law { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.15em; color: var(--gold); }
+.entry-date { font-size: 11px; color: var(--text-dim); }
+.entry-situation { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.entry-insight { font-size: 13px; color: var(--text-dim); font-style: italic; line-height: 1.5; }
+.entry-outcome {
+  display: inline-block; margin-top: 8px;
+  font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.1em;
+  padding: 3px 9px; border-radius: 20px;
+}
+.outcome-power { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.outcome-trap { background: rgba(139,32,32,0.12); color: #e07070; border: 1px solid rgba(139,32,32,0.3); }
+.outcome-neutral { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
+.entry-delete {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: none; color: var(--text-dim);
+  font-size: 14px; cursor: pointer; opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+/* DASHBOARD */
+.dashboard { padding: 0 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  line-height: 1.3;
+}
+
+.ring-section { text-align: center; padding: 0 0 24px; }
+.ring-wrap { position: relative; display: inline-block; margin-bottom: 12px; }
+.ring-svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(201,168,76,0.1); stroke-width: 8; }
+.ring-fill { fill: none; stroke: url(#goldGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.ring-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-pct {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.ring-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.top-laws { margin-bottom: 24px; }
+.top-law-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.top-law-row:active { border-color: var(--border-strong); }
+.top-law-num {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold-dim);
+  min-width: 32px;
+}
+.top-law-title { font-size: 13px; color: var(--text); flex: 1; line-height: 1.3; }
+.top-law-badge { font-size: 16px; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,8,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 env(safe-area-inset-bottom, 8px);
+  display: flex;
+}
+.bottom-btn {
+  flex: 1; background: none; border: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.bottom-icon { font-size: 20px; filter: grayscale(1) opacity(0.4); transition: all 0.2s; }
+.bottom-label {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  transition: color 0.2s;
+}
+.bottom-btn.active .bottom-icon { filter: none; }
+.bottom-btn.active .bottom-label { color: var(--gold); }
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-dim);
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-text { font-style: italic; font-size: 14px; }
+
+/* INSTALL BANNER */
+.install-banner {
+  display: none;
+  margin: 0 12px 12px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 12px 16px;
+  align-items: center;
+  gap: 12px;
+}
+.install-banner.visible { display: flex; }
+.install-text { flex: 1; font-size: 13px; color: var(--text-dim); line-height: 1.4; }
+.install-btn {
+  background: var(--gold-dim);
+  color: #0a0a0a;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text);
+  padding: 0 12px 4px;
+  margin-bottom: 16px;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+
+.divider { height: 1px; background: var(--border); margin: 20px 12px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">⚔ Arsenal do Poder</span>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchPage('leis')">Leis</button>
+      <button class="nav-tab" onclick="switchPage('diario')">Diário</button>
+      <button class="nav-tab" onclick="switchPage('dashboard')">Stats</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE: LEIS -->
+<div class="page active" id="page-leis">
+  <div class="hero">
+    <div class="hero-number">AS 48 LEIS DO PODER</div>
+    <h1 class="hero-title">Domine a arte<br/>do <em>poder estratégico</em></h1>
+    <p class="hero-sub">Seu arsenal pessoal de domínio e influência</p>
+    <div class="progress-bar"><div class="progress-fill" id="hero-progress" style="width:0%"></div></div>
+    <div class="progress-label" id="hero-label">0 / 48 dominadas</div>
+  </div>
+
+  <div class="install-banner" id="install-banner">
+    <span class="install-text">📲 Instale no seu celular para acesso offline</span>
+    <button class="install-btn" id="install-btn">INSTALAR</button>
+  </div>
+
+  <div class="search-wrap">
+    <input type="search" class="search-input" placeholder="Buscar lei..." id="search-input" oninput="filterLaws(this.value)"/>
+  </div>
+
+  <div class="laws-list" id="laws-list"></div>
+</div>
+
+<!-- PAGE: DIÁRIO -->
+<div class="page" id="page-diario">
+  <div style="padding: 0 0 20px;">
+    <div class="hero" style="padding-bottom: 16px;">
+      <div class="hero-number">DIÁRIO ESTRATÉGICO</div>
+      <h1 class="hero-title">Registre suas <em>batalhas</em></h1>
+      <p class="hero-sub">Reconheça padrões. Aprenda com o campo.</p>
+    </div>
+
+    <div class="diary-form">
+      <div class="field-group">
+        <label class="field-label">SITUAÇÃO VIVIDA</label>
+        <textarea class="field-textarea" id="d-situation" placeholder="O que aconteceu? Descreva o contexto da situação..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">LEI IDENTIFICADA</label>
+        <select class="field-select" id="d-law">
+          <option value="">— Selecionar lei —</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">SEU INSIGHT</label>
+        <textarea class="field-textarea" id="d-insight" placeholder="Como essa lei se manifestou? O que você aprendeu?"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">RESULTADO</label>
+        <select class="field-select" id="d-outcome">
+          <option value="power">⚔ Ganhei poder</option>
+          <option value="trap">🪤 Caí numa armadilha</option>
+          <option value="neutral">⚖ Neutro / Observei</option>
+        </select>
+      </div>
+      <button class="save-btn" onclick="saveDiaryEntry()">REGISTRAR NO DIÁRIO</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="diary-entries" id="diary-entries"></div>
+  </div>
+</div>
+
+<!-- PAGE: DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="hero" style="padding-bottom: 16px;">
+    <div class="hero-number">SEU PROGRESSO</div>
+    <h1 class="hero-title">O mapa do seu <em>poder</em></h1>
+  </div>
+
+  <div class="dashboard">
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="ring-section">
+      <div class="ring-wrap">
+        <svg class="ring-svg" width="140" height="140" viewBox="0 0 140 140">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#7a6030"/>
+              <stop offset="100%" style="stop-color:#c9a84c"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="70" cy="70" r="58"/>
+          <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="58" stroke-dasharray="364" stroke-dashoffset="364"/>
+        </svg>
+        <div class="ring-text">
+          <span class="ring-pct" id="ring-pct">0%</span>
+          <span class="ring-sub">DOMINADO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">DOMINADAS</div>
+    <div class="top-laws" id="mastered-list"></div>
+
+    <div class="section-label" style="margin-top:16px">VIOLADAS / EVITAR</div>
+    <div class="top-laws" id="violated-list"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <div class="modal-law-num" id="m-num"></div>
+      <h2 class="modal-title" id="m-title"></h2>
+      <p class="modal-tagline" id="m-tagline"></p>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-label">A LEI</div>
+      <p class="modal-desc" id="m-desc"></p>
+
+      <div class="keys-grid" id="m-keys"></div>
+
+      <div class="section-label">EXEMPLO HISTÓRICO</div>
+      <div class="example-block">
+        <div class="example-name" id="m-example-name"></div>
+        <div class="example-text" id="m-example-text"></div>
+      </div>
+
+      <div class="section-label">REFLEXÃO ESTRATÉGICA</div>
+      <div class="question-block">
+        <div class="question-text" id="m-question"></div>
+      </div>
+
+      <div class="section-label">SEU STATUS</div>
+      <div class="status-row">
+        <button class="status-btn" id="btn-studying" onclick="setStatus('studying')">📖 Estudando</button>
+        <button class="status-btn" id="btn-master" onclick="setStatus('master')">⚔ Dominei</button>
+        <button class="status-btn" id="btn-violated" onclick="setStatus('violated')">🪤 Violei</button>
+      </div>
+
+      <div class="section-label">NOTAS PESSOAIS</div>
+      <textarea class="notes-area" id="m-notes" placeholder="Suas observações, situações vividas, aplicações..."></textarea>
+      <button class="save-btn" onclick="saveNotes()">SALVAR NOTAS</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bottom-btn active" id="bnav-leis" onclick="switchPage('leis')">
+    <span class="bottom-icon">⚔️</span>
+    <span class="bottom-label">LEIS</span>
+  </button>
+  <button class="bottom-btn" id="bnav-diario" onclick="switchPage('diario')">
+    <span class="bottom-icon">📖</span>
+    <span class="bottom-label">DIÁRIO</span>
+  </button>
+  <button class="bottom-btn" id="bnav-dashboard" onclick="switchPage('dashboard')">
+    <span class="bottom-icon">📊</span>
+    <span class="bottom-label">STATS</span>
+  </button>
+</nav>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const LAWS = [
+  { n:1, title:"Nunca ofusque o mestre", tagline:"Faça os superiores sempre sentirem-se confortavelmente superiores.", desc:"Mantenha seus talentos abaixo dos de seu mestre. O sol e a lua não podem ocupar o mesmo espaço. O superior que sente sua habilidade ameaçada tornará sua vida miserável — ou o destruirá.", apply:"Celebre os sucessos do seu superior. Deixe que eles brilhem em público.", avoid:"Nunca corrija seu chefe publicamente. Nunca demonstre superioridade intelectual.", example:{name:"Nicolas Fouquet e Luís XIV", text:"O superintendente financeiro organizou uma festa tão grandiosa que o rei sentiu-se ofuscado. Foi preso dias depois e passou o resto da vida na prisão."}, question:"Em quais situações você está inconscientemente ofuscando quem tem poder sobre você?" },
+  { n:2, title:"Nunca confie demais nos amigos, aprenda a usar inimigos", tagline:"Contrate antigos inimigos — eles têm mais a provar.", desc:"Os amigos se tornam indolentes e invejosos rapidamente. Um inimigo transformado em aliado trabalhará mais para provar sua lealdade. Trate seus amigos com a mesma cautela que seus inimigos.", apply:"Identifique inimigos que, se convertidos, trariam vantagens únicas.", avoid:"Nunca promova um amigo íntimo acima de sua competência.", example:{name:"Michael III e Basílio", text:"O imperador confiou num amigo de infância que, depois de ser elevado ao poder, o assassinou e tomou o trono."}, question:"Você confia cegamente em alguém só porque chama de amigo? Qual inimigo poderia se tornar seu aliado mais leal?" },
+  { n:3, title:"Oculte suas intenções", tagline:"Mantenha os outros na ignorância e no escuro.", desc:"Nunca revele o propósito por trás de suas ações. As pessoas não conseguem se defender do que não conseguem ver. Use enganos e diversões para mantê-los desorientados.", apply:"Fale sobre objetivos falsos com convicção. Deixe as pessoas presumirem suas intenções.", avoid:"Nunca seja transparente sobre seus planos reais com quem pode se tornar concorrente.", example:{name:"Otto von Bismarck", text:"O estadista prusso disfarçava suas intenções de unificação alemã atrás de neutralidade e ambiguidade diplomática até o momento certo."}, question:"Quais das suas reais intenções você está revelando cedo demais?" },
+  { n:4, title:"Diga sempre menos do que o necessário", tagline:"Quando se tenta impressionar com palavras, quanto mais se diz, mais comum se parece.", desc:"O silêncio cria poder. Quanto mais você fala, mais você parece comum e menos controle você tem. As pessoas poderosas intimidam com o que não dizem.", apply:"Em negociações, fale menos. O silêncio faz a outra parte preencher o vazio — geralmente em seu favor.", avoid:"Nunca preencha silêncios com nervosismo. Nunca explique demais suas decisões.", example:{name:"Louis XIV", text:"O Rei Sol era famoso por responder com monossilabos ou olhares. Isso criava insegurança em todos ao redor e solidificava seu poder."}, question:"Em qual situação recente você falou demais e perdeu terreno?" },
+  { n:5, title:"Muito depende da reputação — proteja-a com sua vida", tagline:"Reputação é a pedra angular do poder.", desc:"A reputação cria poder antes mesmo de você chegar a um lugar. Construa uma reputação de uma qualidade dominante. Guarde-a ferozmente e ataque a de seus inimigos.", apply:"Controle sua narrativa. Seja o primeiro a contar sua história.", avoid:"Nunca ignore um ataque à sua reputação, por menor que pareça.", example:{name:"P.T. Barnum", text:"O showman americano construiu cuidadosamente uma reputação de extravagância e espetáculo que atraía curiosidade e multidões antes mesmo de abrir as portas."}, question:"Qual aspecto da sua reputação está sendo negligenciado ou erodido agora?" },
+  { n:6, title:"Chame atenção a todo custo", tagline:"Tudo é julgado pela aparência; o que não é visto não conta.", desc:"Permanecer no esquecimento é o mesmo que a morte. Crie uma imagem maior que a vida ao redor de você. Seja dramático, misterioso, escandaloso — mas sempre presente nas mentes das pessoas.", apply:"Torne suas entradas e apresentações memoráveis. Use o contraste para se destacar.", avoid:"Nunca seja previsível ou mundano em suas aparições públicas.", example:{name:"Pablo Picasso", text:"Picasso deliberadamente cultivava escândalos, declarações provocativas e mudanças de estilo para manter sua persona sempre no centro das conversas sobre arte."}, question:"O que você está fazendo para permanecer na mente das pessoas certas?" },
+  { n:7, title:"Faça outros trabalharem por você, mas leve sempre o crédito", tagline:"Use a sabedoria e as pernas dos outros para avançar sua causa.", desc:"Use a inteligência, o trabalho e a energia dos outros para avançar sua posição. Aqueles que parecem trabalhar mais são frequentemente os menos eficientes — eles desperdiçam energia fazendo, enquanto os sábios fazem outros fazerem.", apply:"Delegue estrategicamente. Identifique talentos e os use como extensões suas.", avoid:"Nunca faça algo que alguém qualificado possa fazer por você.", example:{name:"Thomas Edison", text:"Edison era mestre em usar as descobertas de colaboradores como Nikola Tesla enquanto mantinha sua imagem de grande inventor."}, question:"Em quais tarefas você está desperdiçando seu próprio tempo que outros poderiam fazer?" },
+  { n:8, title:"Faça os outros virem até você — use iscas se necessário", tagline:"Quando você forçar os outros a agirem, você mantém o controle.", desc:"É sempre melhor fazer os outros virem até você, pois isso os obriga a abandonar seu plano e responder ao seu. Atraia-os com ganhos para você mesmo.", apply:"Em negociações, deixe a outra parte dar o primeiro passo. Crie situações onde eles precisam de você.", avoid:"Nunca corra atrás de oportunidades ou pessoas — isso transmite desespero.", example:{name:"Napoleão Bonaparte", text:"Napoleão frequentemente recuava estrategicamente para atrair os inimigos a terrenos de sua escolha, onde podia controlá-los completamente."}, question:"Em quais situações você está correndo atrás em vez de atrair?" },
+  { n:9, title:"Vença através de suas ações, nunca através de argumentos", tagline:"Uma vitória demonstrada vale mais que cem palavras.", desc:"Qualquer vitória ganha através de argumentos é de curta duração. Demonstre, não explique. Ações tangíveis e resultados visíveis convencem mais profundamente que qualquer lógica.", apply:"Mostre resultados antes de explicar seu método. Deixe o sucesso falar.", avoid:"Nunca entre em debates defensivos sobre suas ideias. Prove-as.", example:{name:"Galileu Galilei", text:"Galileu sabia que argumentar com a Igreja era inútil. Sua estratégia era demonstrar, tornando impossível ignorar o que olhos próprios podiam ver."}, question:"Onde você está desperdiçando energia em argumentos que uma demonstração resolveria?" },
+  { n:10, title:"Evite os infelizes e os azarados", tagline:"O infortúnio é contagioso.", desc:"Você pode morrer pela miséria de outros. Associe-se com os felizes e os afortunados. O infortúnio frequentemente é resultado de padrões de comportamento — e esses padrões se repetem.", apply:"Analise o histórico das pessoas antes de se associar profundamente a elas.", avoid:"Nunca tente 'salvar' pessoas cronicamente problemáticas por compaixão mal direcionada.", example:{name:"Lola Montez", text:"A dançarina arrastou para a ruína todos os homens poderosos que se envolveram com ela, incluindo o Rei Ludwig I da Bavária, que perdeu seu trono."}, question:"Existe alguém em sua vida cujos problemas repetidos estão começando a afetar sua energia e fortuna?" },
+  { n:11, title:"Aprenda a manter as pessoas dependentes de você", tagline:"Para manter sua independência, sempre seja necessário.", desc:"Nunca ensine tudo que você sabe. Crie situações onde sua presença e habilidade sejam indispensáveis. Quanto mais os outros dependem de você, mais liberdade você tem.", apply:"Torne-se especialista em algo único que outros precisam. Controle informações chave.", avoid:"Nunca torne um substituto tão competente que possa prescindir de você.", example:{name:"Henry Kissinger", text:"O diplomata americano mantinha informações de diferentes grupos tão fragmentadas que somente ele entendia o quadro completo, tornando-se impossível de substituir."}, question:"Qual habilidade ou informação única faz você indispensável no seu campo?" },
+  { n:12, title:"Use a honestidade seletiva e a generosidade para desarmar a vítima", tagline:"Um gesto honesto cobre uma multidão de enganos.", desc:"Um ato de honestidade genuína cria uma impressão tão forte que pode cobrir muitas manobras. Uma concessão estratégica pode abrir portas que muita conversa não abriria.", apply:"Seja genuinamente generoso em pequenas coisas para criar confiança antes de grandes negociações.", avoid:"Nunca seja desonesto onde pode ser pego facilmente. Reserve a ambiguidade para o que importa.", example:{name:"Conde de Lustig", text:"O famoso vigarista sempre iniciava com uma honestidade disarmante — admitindo pequenos defeitos do que vendia — para criar confiança antes de fechar negócios fraudulentos."}, question:"Em qual situação uma concessão honesta e generosa poderia lhe abrir portas agora?" },
+  { n:13, title:"Ao pedir ajuda, apele ao interesse próprio das pessoas", tagline:"Nunca ao seu lado altruísta ou misericordioso.", desc:"As pessoas raramente fazem algo puramente por sua causa. Se precisar de ajuda, mostre como ajudá-lo beneficia diretamente a pessoa. Nunca presuma que outros se moverão por sua necessidade.", apply:"Ao fazer pedidos, comece articulando o benefício para o outro.", avoid:"Nunca faça pedidos baseados em favores passados ou amizade sem ancorá-los em interesse mútuo.", example:{name:"Benjamin Franklin e o rival", text:"Franklin precisava converter um inimigo político em aliado. Pediu ao homem um livro emprestado — um pedido que lisonjeava sua inteligência e criou uma conexão inesperada."}, question:"Em suas últimas solicitações, você apresentou o benefício para o outro, ou apenas sua necessidade?" },
+  { n:14, title:"Apresente-se como amigo, trabalhe como espião", tagline:"Colha inteligência enquanto parece apenas conversar.", desc:"Saiba tudo sobre seus adversários e aliados enquanto revela o mínimo sobre si mesmo. A informação é poder — especialmente a que os outros pensam que é segura.", apply:"Faça perguntas abertas em conversas. Observe reações, não apenas palavras.", avoid:"Nunca revele que você está coletando informações. Nunca demonstre o quanto sabe.", example:{name:"Joseph Fouché", text:"O ministro de polícia de Napoleão mantinha arquivos secretos sobre todos, incluindo o próprio Napoleão, garantindo sua sobrevivência por décadas de turbulência política."}, question:"Sobre quem você precisa saber mais, e como pode aprender sem parecer estar investigando?" },
+  { n:15, title:"Esmague completamente seu inimigo", tagline:"Mais de uma brasa é suficiente para reacender um incêndio.", desc:"Um inimigo derrotado que permanece vivo é um inimigo que pode se recuperar e se vingar. Quando você decidir agir contra alguém, seja completo e definitivo.", apply:"Em conflitos profissionais, remova completamente a fonte do problema quando for necessário agir.", avoid:"Nunca deixe um adversário ferido em posição de contra-atacar.", example:{name:"Luís XI da França", text:"Quando destruía um nobre rival, Luís XI não apenas confiscava propriedades — eliminava a família inteira de posições de influência para evitar represálias futuras."}, question:"Existe algum conflito que você tratou pela metade e que pode ressurgir?" },
+  { n:16, title:"Use a ausência para aumentar o respeito e a honra", tagline:"Muito disponível deprecia seu preço.", desc:"Quanto mais você é visto e ouvido, mais comum você parece. Retire-se ocasionalmente para criar um vácuo. A ausência aumenta seu valor e alimenta a imaginação dos outros.", apply:"Seja estrategicamente inacessível. Não responda imediatamente a tudo.", avoid:"Nunca seja tão disponível que as pessoas se acostumem a ter você à disposição.", example:{name:"Greta Garbo", text:"A atriz deliberadamente se retirou dos holofotes no auge da fama, tornando-se ainda mais desejada e mítica do que quando estava presente."}, question:"Em quais relacionamentos você está se tornando previsível e superexposto?" },
+  { n:17, title:"Mantenha os outros em suspense — cultive um ar de imprevisibilidade", tagline:"A imprevisibilidade dá poder.", desc:"Os humanos são criaturas de hábito que precisam prever o comportamento alheio. Ao agir de forma imprevisível, você os coloca em desvantagem — desperdiçando energia tentando te entender.", apply:"Mude suas rotinas e padrões periodicamente. Introduza variações inesperadas.", avoid:"Nunca seja tão previsível que os outros possam antecipar completamente suas próximas ações.", example:{name:"Bobby Fischer", text:"O enxadrista americano era tão imprevisível em suas demandas e comportamentos que desorientava completamente seus oponentes antes mesmo de sentarem ao tabuleiro."}, question:"Em qual área da sua vida você está sendo previsível demais, dando poder aos outros sobre você?" },
+  { n:18, title:"Não construa fortalezas para se proteger — o isolamento é perigoso", tagline:"O contato com o mundo é sua proteção.", desc:"O isolamento corta você de informações valiosas e recursos. É mais seguro estar entre pessoas do que se retirar sozinho. Fortalezas criam alvos.", apply:"Mantenha redes amplas mesmo quando não precisar diretamente delas.", avoid:"Nunca tome decisões importantes em isolamento completo de informação externa.", example:{name:"Gogô, rei zulu", text:"O líder que se isolou de aliados para manter controle total acabou sem forças suficientes quando precisou de apoio, sendo facilmente derrubado."}, question:"Em qual área você está se isolando e perdendo informação crucial?" },
+  { n:19, title:"Saiba com quem está lidando — não ofenda a pessoa errada", tagline:"Existem pessoas que parecem fáceis mas são armadilhas.", desc:"O mundo tem pessoas perigosas que parecem inofensivas. Antes de agir, identifique o tipo com quem lida. Atingir a pessoa errada pode trazer consequências devastadoras.", apply:"Observe o histórico de reações de alguém antes de confrontá-lo.", avoid:"Nunca subestime a capacidade de retaliação de qualquer pessoa por menor que pareça.", example:{name:"Haim Salomon", text:"Um simples comerciante que foi subestimado pelos britânicos durante a Revolução Americana acabou financiando boa parte da guerra que os expulsou."}, question:"Existe alguém que você está subestimando cuja retaliação poderia ser grave?" },
+  { n:20, title:"Não se comprometa com ninguém", tagline:"Mantenha-se acima da briga, cortejado por todos.", desc:"É tolo se comprometer com um partido ou causa. Se você não pertence completamente a ninguém, todos precisam de você. Mantenha-se independente e será cortejado por todos.", apply:"Em conflitos alheios, mantenha posição de mediador ou observador tanto quanto possível.", avoid:"Nunca declare lealdade absoluta publicamente antes de ter garantias sólidas em troca.", example:{name:"Isabel I da Inglaterra", text:"A rainha manteve a Europa inteira cortejando-a por décadas, recusando-se a se comprometer com qualquer casamento ou aliança permanente, mantendo assim seu poder intacto."}, question:"Em quais situações você se comprometeu precipitadamente e perdeu flexibilidade?" },
+  { n:21, title:"Finja ser menor do que você é — jogue bobo para pegar espertões", tagline:"Deixe-os pensar que são mais inteligentes.", desc:"Fazer os outros acreditarem que são mais inteligentes que você os desarmam completamente. Deixe-os subestimá-lo enquanto você observa e age.", apply:"Em competições, revele suas capacidades gradualmente, nunca de uma vez.", avoid:"Nunca mostre todo o seu conhecimento ou habilidade em encontros iniciais.", example:{name:"Columbo (arquétipo policial)", text:"O detetive finge confusão e incompetência deliberadamente, fazendo suspeitos baixarem a guarda e revelarem informações que não revelariam a um investigador obviamente perspicaz."}, question:"Em qual situação você está mostrando tudo que sabe prematuramente?" },
+  { n:22, title:"Use a tática da rendição — transforme fraqueza em poder", tagline:"Render-se para lutar outro dia.",  desc:"Quando você é mais fraco, nunca lute por honra — ceda. A rendição lhe dá tempo para se recuperar, para tormentar o vencedor e esperar o momento de atacar de volta.", apply:"Quando perder uma batalha, recue com graça. Preserve recursos para o próximo round.", avoid:"Nunca lute até o fim em batalhas que não são decisivas.", example:{name:"Bertolt Brecht na Guerra Fria", text:"Quando chamado perante o Comitê de Atividades Antiamericanas, Brecht aparentou total cooperação, respondeu sem revelar nada e partiu para a Europa no dia seguinte."}, question:"Em qual conflito atual você deveria recuar estrategicamente em vez de insistir?" },
+  { n:23, title:"Concentre suas forças", tagline:"A intensidade supera a extensão.", desc:"Identifique a fonte de poder mais crucial e concentre-se nela. Um diamante é mais valioso que uma vasta extensão de areia. A energia concentrada cria poder real.", apply:"Identifique sua fonte única de vantagem e aprofunde-a em vez de diversificar demais.", avoid:"Nunca disperse seus recursos em muitas frentes ao mesmo tempo.", example:{name:"Rothschild e o mercado financeiro", text:"Os Rothschild identificaram as comunicações como chave do poder financeiro e concentraram todos os recursos em ter as informações de mercado antes de qualquer outro."}, question:"Em qual área você está disperso quando deveria estar concentrado?" },
+  { n:24, title:"Brinque do cortesão perfeito", tagline:"Domine a arte da indireção.", desc:"O cortesão perfeito prospera em um mundo onde tudo é mediado por políticas e aparências. Aprenda a dar conselhos indiretamente, a criticar sem ofender, a parecer espontâneo enquanto age com cálculo.", apply:"Aprenda a expressar discordâncias como perguntas em vez de afirmações.", avoid:"Nunca critique diretamente alguém com poder — use a indireção.", example:{name:"Talleyrand", text:"O diplomata francês sobreviveu a cinco regimes radicalmente diferentes — monarquia, revolução, império, restauração — dominando a arte de parecer leal a cada um."}, question:"Em qual relacionamento você precisa ser mais indireto e estratégico em sua abordagem?" },
+  { n:25, title:"Recrie-se", tagline:"Não aceite o papel que a sociedade lhe atribui.", desc:"Forje uma nova identidade que comande atenção e nunca provoque tédio. Seja o senhor de sua própria imagem em vez de deixar que outros a definam.", apply:"Defina conscientemente como você quer ser percebido e construa isso com consistência.", avoid:"Nunca se deixe ser definido completamente pelas expectativas dos outros.", example:{name:"Julius Caesar", text:"César conscientemente modelou sua persona pública — sua escritura, seus discursos, suas aparições — criando o mito do homem destinado à grandeza."}, question:"Qual identidade você está deixando que outros construam por você em vez de construir você mesmo?" },
+  { n:26, title:"Mantenha suas mãos limpas", tagline:"Nunca apareça sujo. Use bodes expiatórios.", desc:"Você deve parecer um bastion de civilidade e eficiência. Erros e problemas devem ser absorvidos por outros. Use bodes expiatórios para cobrir suas ações.", apply:"Estruture situações onde outros assumem riscos em seu nome com benefícios compartilhados.", avoid:"Nunca seja o rosto de algo que pode dar errado sem ter um plano de saída.", example:{name:"César Bórgia", text:"Bórgia usou Remirro de Orco para impor ordem brutal em Romagna. Quando o povo odiava Remirro, Bórgia o executou publicamente, parecendo o libertador."}, question:"Em qual situação você está assumindo risco de imagem que poderia ser distribuído?" },
+  { n:27, title:"Crie um culto ao redor de você — jogue com a necessidade das pessoas de acreditar", tagline:"Ofereça fé, não razão.", desc:"As pessoas têm uma necessidade quase religiosa de acreditar em algo. Torne-se o foco dessa necessidade oferecendo-lhes uma causa, uma visão, uma identidade.", apply:"Articule uma visão maior que você mesmo que as pessoas possam abraçar.", avoid:"Nunca apele puramente à razão — as emoções e a fé movem mais.", example:{name:"Franz Mesmer", text:"O médico austríaco criou um fenômeno em torno de sua teoria do magnetismo animal. Sem evidência científica, criou seguidores fanáticos incluindo membros da nobreza."}, question:"Qual visão ou missão você poderia articular que inspiraria lealdade genuína?" },
+  { n:28, title:"Entre na ação com audácia", tagline:"Qualquer hesitação é notada e interpretada como fraqueza.", desc:"A timidez é perigosa. Qualquer empreendimento que você iniciar, entre com audácia. Erros cometidos com audácia são mais fáceis de corrigir que os cometidos na timidez.", apply:"Ao iniciar um projeto ou abordagem, comprometa-se completamente e aja com confiança.", avoid:"Nunca negocie ou aja de forma tímida — transmite insegurança e convida ao ataque.", example:{name:"Pedro, o Grande", text:"O czar russo modernizou seu país pela força pura da audácia, cortando as barbas dos nobres com suas próprias mãos para simbolizar a mudança que pretendia impor."}, question:"Em qual área você está sendo tímido quando a audácia mudaria completamente o resultado?" },
+  { n:29, title:"Planeje até o fim", tagline:"Considere todos os passos possíveis antes de agir.", desc:"O erro mais comum de pessoas poderosas é não pensar até o fim. Os gloriosos começos são mais comuns que fins perfeitos. Identifique todos os obstáculos possíveis antes de começar.", apply:"Antes de qualquer ação importante, trace o caminho completo incluindo como terminar.", avoid:"Nunca inicie projetos sem ter pensado em como e quando terminam.", example:{name:"Cortés no México", text:"Hernán Cortés queimou seus próprios navios ao chegar ao México, eliminando qualquer possibilidade de recuo para si e para seus homens — forçando o comprometimento total."}, question:"Em qual projeto atual você ainda não pensou em como vai terminar?" },
+  { n:30, title:"Faça suas conquistas parecerem sem esforço", tagline:"Oculte seu trabalho. Pareça natural e eficiente.", desc:"Suas ações devem parecer naturais e sem esforço. Todos os truques e trabalho duro devem ser escondidos. Ao revelar como você trabalha duro, você gera dúvidas sobre sua competência.", apply:"Apresente resultados como naturais. Não revele o processo árduo por trás.", avoid:"Nunca reclame do trabalho que faz ou revele como muito esforço custou.", example:{name:"Michelangelo e o Papa", text:"Quando o Papa perguntou quanto custou a criação do Davi, Michelangelo respondeu: 'Nada de especial' — ocultando anos de trabalho para parecer divinamente inspirado."}, question:"Em qual situação você está expondo muito esforço quando deveria parecer effortless?" },
+  { n:31, title:"Controle as opções — faça outros jogarem com as cartas que você distribuiu", tagline:"A melhor manipulação é quando a vítima sente que tem escolha.", desc:"A forma mais segura de controlar é dar às pessoas a sensação de escolha enquanto você determina as opções. Qualquer escolha que fizerem beneficiará você.", apply:"Em negociações, enquadre as opções de forma que todas as alternativas sejam favoráveis a você.", avoid:"Nunca dê opções abertas quando pode estruturar um conjunto limitado favorável.", example:{name:"A estratégia das falsas escolhas", text:"Os vendedores de seguros não perguntam se você quer assinar — perguntam se prefere pagar mensalmente ou anualmente. A decisão de comprar já foi feita por você."}, question:"Em qual situação você poderia estruturar as escolhas disponíveis para os outros?" },
+  { n:32, title:"Jogue com as fantasias das pessoas", tagline:"A verdade é geralmente brutal e desagradável.", desc:"A verdade crua é frequentemente dolorosa. As pessoas querem ter suas fantasias e ilusões alimentadas. Aqueles que prometem o sonho e personificam o mito terão poder infinito.", apply:"Entenda os sonhos das pessoas e articule sua proposta nesses termos.", avoid:"Nunca destrua as ilusões de alguém sem ter algo melhor para oferecer.", example:{name:"P.T. Barnum e os americanos", text:"Barnum entendia profundamente o desejo americano de ser maravilhado, criando espetáculos que davam às pessoas a ilusão de estar testemunhando o impossível."}, question:"Qual é o sonho ou fantasia não dita das pessoas que você precisa alcançar?" },
+  { n:33, title:"Descubra o ponto fraco de cada pessoa", tagline:"Todos têm um talão de Aquiles.", desc:"Todos têm um ponto fraco — uma insegurança, uma necessidade não satisfeita, um desejo secreto. Encontre-o e você terá influência infinita sobre eles.", apply:"Observe o que as pessoas evitam mencionar e o que as faz reagir de forma desproporcional.", avoid:"Nunca revele que você conhece a fraqueza de alguém antes de precisar usá-la.", example:{name:"Catarina de Médici", text:"A rainha francesa era mestre em identificar as fraquezas e ambições de cada nobre, usando esse conhecimento para manipular conflitos em seu favor por décadas."}, question:"Quais são as fraquezas ou necessidades não ditas das pessoas mais importantes ao redor de você?" },
+  { n:34, title:"Comporte-se como realeza para ser tratado como realeza", tagline:"A forma como você se apresenta determina como será tratado.", desc:"Se você pedir menos, receberá menos. Se você demonstrar desdém pelas alturas, nunca as alcançará. Projete confiança e grandeza e as pessoas tratarão você dessa forma.", apply:"Defina seus padrões e preços com confiança. Não negocie para baixo sua dignidade.", avoid:"Nunca se apresente como disponível, desesperado ou menor do que você é.", example:{name:"Christopher Columbus", text:"Colombo abordou monarquias europeias como um igual com uma proposta de negócio, não como um suplicante. Sua confiança projetada eventualmente convenceu os reis espanhóis."}, question:"Em quais situações você está se apresentando com menos autoestima do que merece?" },
+  { n:35, title:"Domine a arte do timing perfeito", tagline:"Nunca pareça apressado — a paciência é poder.", desc:"O mundo é movido pelo ritmo e pelo tempo. Os pacientes conseguem o que querem; os apressados cometem erros. O tempo é um fator tão crucial quanto qualquer ação.", apply:"Em situações voláteis, espere o momento de maturação. Em situações favoráveis, aja rápido.", avoid:"Nunca force algo antes do momento certo só pela impaciência.", example:{name:"Daniele da Volterra", text:"Assistente de Michelangelo que esperou décadas antes de fazer um movimento para obter a posição que queria, tornando-se um dos pintores mais respeitados de Roma."}, question:"Em qual situação você está sendo impaciente quando a espera aumentaria dramaticamente seus resultados?" },
+  { n:36, title:"Desdém pelas coisas que não pode ter — ignorar é a melhor vingança", tagline:"Reconhecer pequenas ofensas é ampliá-las.", desc:"Quando você reconhece que algo te perturba, amplifica seu poder sobre você. Ao demonstrar que algo pequeno não te afeta, você o diminui.", apply:"Reaja a provocações menores com indiferença total. Reserve suas reações para o que importa.", avoid:"Nunca reaja a todo ataque — selectividade na resposta é parte do poder.", example:{name:"Voltaire e as críticas", text:"O filósofo francês respondia às críticas menores com silêncio total ou humor sutil, fazendo os críticos parecerem menores do que eram."}, question:"A qual provocação você está dando atenção demais, amplificando seu poder sobre você?" },
+  { n:37, title:"Crie espetáculos", tagline:"Os olhos acreditam antes da mente questionar.", desc:"As impressões visuais têm poder imediato sobre a mente. Construa imagens, símbolos e espetáculos ao redor de sua causa. A teatralidade cria uma aura que palavras nunca alcançam.", apply:"Ritualize apresentações importantes. Use elementos visuais para criar impacto memorável.", avoid:"Nunca confie apenas em argumentos racionais para persuadir — combine com impacto visual.", example:{name:"Luís XIV e Versalhes", text:"O Rei Sol transformou sua vida inteira em espetáculo — as refeições, os acordares, os passeios — tudo calculado para transmitir magnificência e poder divino."}, question:"Qual momento importante em sua vida profissional poderia se beneficiar de mais teatralidade?" },
+  { n:38, title:"Pense como você quer, mas comporte-se como os outros", tagline:"A excentricidade paga cara em ambientes conservadores.", desc:"A capacidade de ocultar suas crenças reais é um recurso valioso. Demonstre aceitação das normas enquanto pensa por conta própria. Aja de acordo com o ambiente.", apply:"Em ambientes conservadores, adapte externamente seu comportamento sem comprometer seus objetivos.", avoid:"Nunca compartilhe opiniões radicalmente diferentes das do grupo sem necessidade estratégica.", example:{name:"Galileu e a Inquisição", text:"Galileu aprendeu da forma dura que combater abertamente dogmas estabelecidos é ineficiente. A recantação pública lhe preservou a vida e a liberdade para continuar trabalhando."}, question:"Em qual ambiente você está exibindo pensamentos não convencionais que estão custando aceitação valiosa?" },
+  { n:39, title:"Agite as águas para ver o peixe", tagline:"A raiva e a emoção são inimigos da estratégia.", desc:"Anger reveals all. Fique calmo e faça os outros perderem o controle. A raiva e a emoção são inimigos de qualquer estratégia eficiente — tanto a sua quanto a dos adversários.", apply:"Em conflitos, identifique os gatilhos emocionais dos outros e use-os estrategicamente.", avoid:"Nunca tome decisões importantes quando emocionalmente perturbado.", example:{name:"Napoleon e os austríacos", text:"Napoleão deliberadamente atrasava negociações e criava incidentes menores para provocar reações emocionais nos diplomatas austríacos, levando-os a revelar suas posições reais."}, question:"Em qual conflito atual você está sendo manipulado emocionalmente em vez de agir estrategicamente?" },
+  { n:40, title:"Desdenhе do gratuito", tagline:"O que custa nada, vale nada.", desc:"Aquilo que é dado de graça é perigoso — carrega um custo psicológico ou uma armadilha. Pague seu caminho. Seja generoso com seus próprios recursos, mas desconfie dos gratuitos.", apply:"Precifique seu trabalho e tempo adequadamente. O barato gera desdém.", avoid:"Nunca aceite favores de pessoas que não conhece bem sem entender o custo real.", example:{name:"Ivan, o Terrível", text:"O czar russo desconfiava profundamente de qualquer nobre que oferecia serviços 'grátis', entendendo que todo oferecimento gratuito escondia uma agenda."}, question:"Onde você está se subestimando financeiramente ou desvalorizando seu tempo?" },
+  { n:41, title:"Evite seguir os passos de um grande homem", tagline:"A sombra é longa e sufocante.", desc:"O que vem depois do grande homem é sempre comparado a ele. Crie seu próprio território. Aqueles que herdaram grandeza frequentemente são destruídos por ela.", apply:"Evite posições onde você será constantemente comparado a um predecessor lendário.", avoid:"Nunca tente superar alguém no que ele faz melhor — encontre seu próprio campo.", example:{name:"Alexandre, o Grande e seus sucessores", text:"Nenhum dos generais de Alexandre conseguiu manter seu império intacto. Cada um que tentou governar 'como Alexandre' falhou miseravelmente em seguida."}, question:"Em qual área você está tentando superar alguém em vez de criar algo próprio?" },
+  { n:42, title:"Bata no pastor e as ovelhas se dispersam", tagline:"A liderança é o nódulo que mantém tudo junto.", desc:"Os problemas em grupos frequentemente vêm de uma única fonte: um agitador, um líder poderoso. Se você neutralizar essa fonte, tudo que dependia dela colapsa.", apply:"Em conflitos organizacionais, identifique a fonte real de resistência antes de gastar energia nos sintomas.", avoid:"Nunca lute contra um exército quando pode neutralizar seu comandante.", example:{name:"César e Pompeu", text:"César entendia que derrotar os exércitos de Pompeu um por um seria interminável. Quando Pompeu foi eliminado, seus aliados rapidamente se dispersaram ou capitularam."}, question:"Qual é o nódulo central de um problema que você está atacando de forma fragmentada?" },
+  { n:43, title:"Trabalhe com os corações e as mentes das pessoas", tagline:"A coerção cria resistência; o convencimento cria aliados.", desc:"Compelir as pessoas raramente funciona a longo prazo. Conquer seus corações e mentes — torne-os entusiastas de sua causa. Resistência ao poder pode ser eliminada pela sedução.", apply:"Invista tempo em entender o que motiva profundamente as pessoas ao seu redor.", avoid:"Nunca use apenas autoridade quando pode usar convencimento e motivação genuína.", example:{name:"Mao Tsé-tung e o povo rural", text:"Mao entendeu que nenhum exército poderia manter a China. Investiu décadas construindo apoio genuíno no campo antes de qualquer movimento militar decisivo."}, question:"Em qual relacionamento você está usando autoridade quando deveria usar convencimento?" },
+  { n:44, title:"Desarme e enfureça com o efeito espelho", tagline:"Reflita exatamente o que o inimigo faz.", desc:"Espelhar o comportamento do oponente confunde e desorienta. Ao imitar exatamente suas ações, você obriga-o a ver seus próprios erros sem a possibilidade de reclamar.", apply:"Em negociações difíceis, espelhe as posições e táticas do outro para criar confusão.", avoid:"Nunca reaja à provocação com algo diferente — o espelho é mais perturbador.", example:{name:"Ivan III e os tártaros", text:"Ivan recusou-se a pagar tributo aos mongóis mas também recusou-se a guerrear — simplesmente espelhando sua postura de impasse até eles recuarem definitivamente."}, question:"Em qual conflito você poderia usar o espelhamento em vez de reagir diretamente?" },
+  { n:45, title:"Prega a necessidade de mudança mas nunca reforme demais de uma vez", tagline:"As pessoas precisam de novidade mas temem perturbação excessiva.", desc:"As pessoas querem ouvir que você mudará suas vidas — mas perturbação demais gera caos e resistência. Introduza mudanças graduais disfarçadas de continuidade.", apply:"Ao propor mudanças, ancore-as em tradições e valores existentes.", avoid:"Nunca apresente mudanças radicais sem conectá-las ao familiar.", example:{name:"Elizabeth I e a Reforma Protestante", text:"Elizabeth implementou reformas religiosas graduais ao longo de décadas, nunca indo longe demais rápido o suficiente para criar resistência unificada contra ela."}, question:"Qual mudança importante você está tentando implementar de uma vez quando deveria ser gradual?" },
+  { n:46, title:"Nunca apareça demasiado perfeito", tagline:"Perfeição inspira inveja, e a inveja cria inimigos.", desc:"A inveja cria inimigos silenciosos e perigosos. Ao parecer demasiado perfeito, você provoca ataques. Admita falhas calculadas e mostre vulnerabilidade seletiva.", apply:"Compartilhe ocasionalmente uma falha ou limitação estratégica que humaniza sem diminuir.", avoid:"Nunca seja perfeito em todas as dimensões — escolha onde ser claramente humano.", example:{name:"Ben Franklin e o rival", text:"Franklin deliberadamente pedia favores pequenos aos seus rivais, criando a ilusão de dependência que tranquilizava os inimigos e os transformava em aliados."}, question:"Em qual área você está projetando perfeição que está criando inveja desnecessária?" },
+  { n:47, title:"Não vá além do alvo que fixou — na vitória, aprenda quando parar", tagline:"O excesso corrói o que foi conquistado.", desc:"O momento de euforia após a vitória é o mais perigoso. Saber parar é tão crucial quanto saber atacar. Ir além do objetivo é uma das formas mais comuns de reverter vitórias.", apply:"Defina critérios claros de sucesso antes de iniciar. Quando alcançados, consolide antes de avançar.", avoid:"Nunca continue expandindo por momentum quando já atingiu seu objetivo.", example:{name:"Carlos XII da Suécia", text:"Um dos generais mais brilhantes da história, Carlos não conseguiu parar após suas vitórias iniciais. A invasão da Rússia destruiu seu exército e seu reino."}, question:"Em qual área você está indo além do ponto ótimo por incapacidade de parar?" },
+  { n:48, title:"Assuma a forma — seja inespecífico", tagline:"A rigidez é a morte; a fluidez é a vida.", desc:"Aceite a incerteza. Não confie em estratégias fixas. A situação sempre muda. Seja como a água: tome a forma do recipiente. Adaptação é a última arma.", apply:"Revise suas estratégias regularmente. O que funcionou ontem pode não funcionar amanhã.", avoid:"Nunca se torne tão dependente de um único método que seja incapaz de adaptação.", example:{name:"Sun Tzu e a água", text:"'A água não tem forma permanente; na guerra, não há condição permanente. Aquele que adapta sua tática à do inimigo e assim obtém a vitória pode ser chamado de divino.'"}, question:"Em qual área sua rigidez estratégica está impedindo sua adaptação à realidade atual?" }
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let state = JSON.parse(localStorage.getItem('48leis-state') || '{}');
+// state[n] = { status: 'master'|'violated'|'studying'|null, notes: '' }
+
+let diaryEntries = JSON.parse(localStorage.getItem('48leis-diary') || '[]');
+
+let currentLaw = null;
+let currentPage = 'leis';
+let deferredPrompt = null;
+
+function save() { localStorage.setItem('48leis-state', JSON.stringify(state)); }
+function saveDiary() { localStorage.setItem('48leis-diary', JSON.stringify(diaryEntries)); }
+
+// ─── PWA ─────────────────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('visible');
+});
+document.getElementById('install-btn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const result = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('visible');
+};
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function switchPage(page) {
+  currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i) => {
+    const pages = ['leis','diario','dashboard'];
+    t.classList.toggle('active', pages[i] === page);
+  });
+  document.querySelectorAll('.bottom-btn').forEach((b,i) => {
+    const pages = ['leis','diario','dashboard'];
+    b.classList.toggle('active', pages[i] === page);
+  });
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'diario') renderDiaryEntries();
+}
+
+// ─── LAWS LIST ───────────────────────────────────────────────────────────────
+function renderLaws(filter = '') {
+  const list = document.getElementById('laws-list');
+  const filtered = LAWS.filter(l =>
+    !filter || l.title.toLowerCase().includes(filter.toLowerCase()) ||
+    String(l.n).includes(filter)
+  );
+  list.innerHTML = filtered.map(l => {
+    const s = state[l.n];
+    const status = s?.status || null;
+    return `<div class="law-card ${status === 'master' ? 'mastered' : status === 'violated' ? 'violated' : ''}"
+      onclick="openLaw(${l.n})">
+      <div class="card-head">
+        <span class="card-num">LEI ${String(l.n).padStart(2,'0')}</span>
+        <div class="card-badges">
+          ${status === 'master' ? '<span class="badge badge-master">⚔ Dominei</span>' : ''}
+          ${status === 'violated' ? '<span class="badge badge-violated">🪤 Violei</span>' : ''}
+          ${status === 'studying' ? '<span class="badge badge-studying">📖 Estudando</span>' : ''}
+        </div>
+      </div>
+      <div class="card-title">${l.title}</div>
+      <div class="card-tagline">${l.tagline}</div>
+    </div>`;
+  }).join('');
+
+  const mastered = Object.values(state).filter(s => s?.status === 'master').length;
+  const pct = Math.round(mastered / 48 * 100);
+  document.getElementById('hero-progress').style.width = pct + '%';
+  document.getElementById('hero-label').textContent = `${mastered} / 48 dominadas`;
+}
+
+function filterLaws(val) { renderLaws(val); }
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function openLaw(n) {
+  const l = LAWS.find(x => x.n === n);
+  if (!l) return;
+  currentLaw = n;
+
+  document.getElementById('m-num').textContent = `LEI ${String(n).padStart(2,'0')} DE 48`;
+  document.getElementById('m-title').textContent = l.title;
+  document.getElementById('m-tagline').textContent = l.tagline;
+  document.getElementById('m-desc').textContent = l.desc;
+  document.getElementById('m-keys').innerHTML = `
+    <div class="key-card"><div class="key-card-label">APLICAR</div><div class="key-card-text">${l.apply}</div></div>
+    <div class="key-card"><div class="key-card-label">EVITAR</div><div class="key-card-text">${l.avoid}</div></div>
+  `;
+  document.getElementById('m-example-name').textContent = l.example.name;
+  document.getElementById('m-example-text').textContent = l.example.text;
+  document.getElementById('m-question').textContent = l.question;
+
+  const s = state[n];
+  const status = s?.status || null;
+  document.getElementById('m-notes').value = s?.notes || '';
+  document.getElementById('btn-studying').className = 'status-btn' + (status === 'studying' ? ' active-studying' : '');
+  document.getElementById('btn-master').className = 'status-btn' + (status === 'master' ? ' active-master' : '');
+  document.getElementById('btn-violated').className = 'status-btn' + (status === 'violated' ? ' active-violated' : '');
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  renderLaws(document.getElementById('search-input').value);
+}
+
+function setStatus(status) {
+  if (!currentLaw) return;
+  if (!state[currentLaw]) state[currentLaw] = {};
+  const current = state[currentLaw].status;
+  state[currentLaw].status = current === status ? null : status;
+  save();
+  document.getElementById('btn-studying').className = 'status-btn' + (state[currentLaw].status === 'studying' ? ' active-studying' : '');
+  document.getElementById('btn-master').className = 'status-btn' + (state[currentLaw].status === 'master' ? ' active-master' : '');
+  document.getElementById('btn-violated').className = 'status-btn' + (state[currentLaw].status === 'violated' ? ' active-violated' : '');
+}
+
+function saveNotes() {
+  if (!currentLaw) return;
+  if (!state[currentLaw]) state[currentLaw] = {};
+  state[currentLaw].notes = document.getElementById('m-notes').value;
+  save();
+  const btn = document.querySelector('.save-btn');
+  btn.textContent = '✓ SALVO';
+  setTimeout(() => btn.textContent = 'SALVAR NOTAS', 1500);
+}
+
+// ─── DIARY ───────────────────────────────────────────────────────────────────
+function populateLawSelect() {
+  const sel = document.getElementById('d-law');
+  sel.innerHTML = '<option value="">— Selecionar lei —</option>' +
+    LAWS.map(l => `<option value="${l.n}">Lei ${l.n} — ${l.title}</option>`).join('');
+}
+
+function saveDiaryEntry() {
+  const situation = document.getElementById('d-situation').value.trim();
+  const lawN = document.getElementById('d-law').value;
+  const insight = document.getElementById('d-insight').value.trim();
+  const outcome = document.getElementById('d-outcome').value;
+  if (!situation || !lawN || !insight) { alert('Preencha situação, lei e insight.'); return; }
+
+  diaryEntries.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('pt-BR'),
+    situation, lawN: parseInt(lawN), insight, outcome
+  });
+  saveDiary();
+  document.getElementById('d-situation').value = '';
+  document.getElementById('d-law').value = '';
+  document.getElementById('d-insight').value = '';
+  document.getElementById('d-outcome').value = 'power';
+  renderDiaryEntries();
+}
+
+function renderDiaryEntries() {
+  const el = document.getElementById('diary-entries');
+  if (!diaryEntries.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📖</div><div class="empty-text">Nenhum registro ainda. Comece a documentar suas batalhas.</div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="section-label">ENTRADAS RECENTES</div>` + diaryEntries.map(e => {
+    const law = LAWS.find(l => l.n === e.lawN);
+    const oc = e.outcome === 'power' ? 'outcome-power' : e.outcome === 'trap' ? 'outcome-trap' : 'outcome-neutral';
+    const ot = e.outcome === 'power' ? '⚔ Ganhei poder' : e.outcome === 'trap' ? '🪤 Armadilha' : '⚖ Neutro';
+    return `<div class="entry-card">
+      <button class="entry-delete" onclick="deleteEntry(${e.id})">✕</button>
+      <div class="entry-head">
+        <span class="entry-law">LEI ${e.lawN} — ${law?.title || ''}</span>
+        <span class="entry-date">${e.date}</span>
+      </div>
+      <div class="entry-situation">${e.situation}</div>
+      <div class="entry-insight">${e.insight}</div>
+      <span class="entry-outcome ${oc}">${ot}</span>
+    </div>`;
+  }).join('');
+}
+
+function deleteEntry(id) {
+  diaryEntries = diaryEntries.filter(e => e.id !== id);
+  saveDiary();
+  renderDiaryEntries();
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderDashboard() {
+  const mastered = LAWS.filter(l => state[l.n]?.status === 'master');
+  const violated = LAWS.filter(l => state[l.n]?.status === 'violated');
+  const studying = LAWS.filter(l => state[l.n]?.status === 'studying');
+  const pct = Math.round(mastered.length / 48 * 100);
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${mastered.length}</div><div class="stat-label">DOMINADAS</div></div>
+    <div class="stat-card"><div class="stat-num">${violated.length}</div><div class="stat-label">VIOLADAS</div></div>
+    <div class="stat-card"><div class="stat-num">${diaryEntries.length}</div><div class="stat-label">REGISTROS</div></div>
+  `;
+
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const circumference = 364;
+  const offset = circumference - (pct / 100 * circumference);
+  setTimeout(() => { document.getElementById('ring-fill').style.strokeDashoffset = offset; }, 100);
+
+  const masteredList = document.getElementById('mastered-list');
+  masteredList.innerHTML = mastered.length ? mastered.map(l =>
+    `<div class="top-law-row" onclick="openLaw(${l.n})">
+      <span class="top-law-num">Lei ${l.n}</span>
+      <span class="top-law-title">${l.title}</span>
+      <span class="top-law-badge">⚔</span>
+    </div>`).join('') : `<div class="empty-state"><div class="empty-text">Nenhuma lei dominada ainda.</div></div>`;
+
+  const violatedList = document.getElementById('violated-list');
+  violatedList.innerHTML = violated.length ? violated.map(l =>
+    `<div class="top-law-row" onclick="openLaw(${l.n})">
+      <span class="top-law-num">Lei ${l.n}</span>
+      <span class="top-law-title">${l.title}</span>
+      <span class="top-law-badge">🪤</span>
+    </div>`).join('') : `<div class="empty-state"><div class="empty-text">Nenhuma lei violada registrada.</div></div>`;
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderLaws();
+populateLawSelect();
+</script>
+</body>
+</html>
